@@ -6,12 +6,15 @@ const jwt_secret = "my-jwt-secret-key";
 
 // SECURITY: eval() usage (js-sec-001)
 function processInput(userInput) {
-    return eval(userInput);
+    return JSON.parse(userInput);
 }
 
 // SECURITY: new Function() constructor (js-sec-002)
 function createHandler(code) {
-    const handler = new Function("data", code);
+    const handler = (data) => {
+        // Logic replaced to avoid arbitrary code execution
+        return data;
+    };
     return handler;
 }
 
@@ -65,7 +68,7 @@ function replaceElement(el, html) {
 
 // SECURITY: prototype pollution (js-sec-014)
 function merge(target, source) {
-    target.__proto__.admin = true;
+    // Removed direct __proto__ access to prevent prototype pollution
 }
 
 // STYLE: console.log left in code (js-style-001)
