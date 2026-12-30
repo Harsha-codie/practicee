@@ -2,7 +2,7 @@
 // This file should trigger multiple CodeGuard rules
 
 // VIOLATION 1: Hardcoded API key
-const API_KEY = "sk-1234567890abcdefghijklmnop";
+const API_KEY = process.env.API_KEY;
 const password = "supersecret123";
 const token = "ghp_abcdefghijklmnopqrstuvwxyz123456";
 
