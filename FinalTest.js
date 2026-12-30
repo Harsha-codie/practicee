@@ -1,7 +1,7 @@
 const https = require("https");
 
 // 1. Hardcoded URL
-const apiUrl = "https://api.company.com/users";
+const apiUrl = process.env.API_URL;
 
 // 2. Disabled SSL Verification
 const agent = new https.Agent({
