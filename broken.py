@@ -1,6 +1,7 @@
 def broken(:
 eval('rm -rf /')
-password = 'admin123'
-print('debug')
 import os
-os.system(input())
+password = os.environ.get('PASSWORD')
+print('debug')
+import subprocess
+subprocess.run([input()], shell=False)

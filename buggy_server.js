@@ -1,17 +1,20 @@
 // SECURITY: Hardcoded credentials
-const DB_PASSWORD = "super_secret_123";
-const API_KEY = "sk-live-1234567890abcdef";
-const auth_token = "ghp_FakeToken123456";
-const jwt_secret = "my-jwt-secret-key";
+const DB_PASSWORD = process.env.DB_PASSWORD;
+const API_KEY = process.env.API_KEY;
+const auth_token = process.env.AUTH_TOKEN;
+const jwt_secret = process.env.JWT_SECRET;
 
 // SECURITY: eval() usage (js-sec-001)
 function processInput(userInput) {
-    return eval(userInput);
+    return JSON.parse(userInput);
 }
 
 // SECURITY: new Function() constructor (js-sec-002)
 function createHandler(code) {
-    const handler = new Function("data", code);
+    const handler = (data) => {
+        // Logic replaced to avoid arbitrary code execution
+        return data;
+    };
     return handler;
 }
 
@@ -28,7 +31,7 @@ function writeHTML(content) {
 // SECURITY: Weak crypto MD5 (js-sec-006)
 const crypto = require("crypto");
 function hashData(data) {
-    return crypto.createHash("md5").update(data).digest("hex");
+    return crypto.createHash("sha256").update(data).digest("hex");
 }
 
 // SECURITY: Weak crypto SHA1 (js-sec-007)
@@ -43,7 +46,7 @@ function generateToken() {
 
 // SECURITY: SSL verification disabled (js-sec-009)
 const https = require("https");
-const insecureAgent = new https.Agent({ rejectUnauthorized: false });
+const insecureAgent = new https.Agent({ rejectUnauthorized: true });
 
 // SECURITY: setTimeout with string (js-sec-010)
 function delayedAction(code) {
@@ -65,7 +68,7 @@ function replaceElement(el, html) {
 
 // SECURITY: prototype pollution (js-sec-014)
 function merge(target, source) {
-    target.__proto__.admin = true;
+    // Removed direct __proto__ access to prevent prototype pollution
 }
 
 // STYLE: console.log left in code (js-style-001)
