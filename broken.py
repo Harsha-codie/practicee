@@ -1,6 +1,6 @@
-def broken(:
-eval('rm -rf /')
-password = 'admin123'
+def broken():
+import ast; ast.literal_eval('rm -rf /')
+import os; password = os.environ.get('PASSWORD')
 print('debug')
-import os
-os.system(input())
+import subprocess
+subprocess.run([input()], shell=False)
